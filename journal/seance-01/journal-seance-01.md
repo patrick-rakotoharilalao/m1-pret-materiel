@@ -32,8 +32,8 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 09:41 | 1 | Remplissage des trous dans la page 'liste.html' | | |
-| | 2 | | | |
+| 10:41 | 1 | Remplissage des trous dans la page 'liste.html' | | |
+| 11:12 | 2 | Remplissage des trous dans la page 'formulaire.html' | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : 'id' est utilisé pour identifier la balise dans un code js ou javascript pour la personnaliser , alors que 'name' est la variable avec le code backend (serveur) . Ce que PHP va utiliser est le 'name' pour les données du formulaire
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
