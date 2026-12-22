@@ -62,13 +62,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : Partie 1 / niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 
+- **Prompt envoyé** : Dans HTML, expliquez moi l'attribut 'charset' dans la balise meta . A quoi ça sert et qu'est ce que ça apporte dans la page ?
+- **Réponse retenue** (résumé) : <meta charset="UTF-8"> indique au navigateur comment décoder les caractères de ta page HTML afin de les afficher correctement.
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : page *MDN Web Docs*, test dans le navigateur sans la balise meta charset et ça n'encode pas les caractères spéciaux
+- **Apprentissage** (une phrase, avec vos mots) : Il faut toujours mettre la balise dans chaque page HTML et doit être placée au de debut de la balise <head>. Et idéalement dans les 1024 premiers octets du document HTML .
 
 ### Échange n° 2
 
