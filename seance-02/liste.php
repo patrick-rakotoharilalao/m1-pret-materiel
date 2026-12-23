@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -59,42 +66,24 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>VP-001</td>
-                        <td>Vidéoprojecteur</td>
-                        <td>
-                            <span class="badge bg-success">Disponible</span>
-                        </td>
-                        <td>
-                            <a href="detail.php" class="btn btn-outline-primary btn-sm">
-                                Voir
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>VP-002</td>
-                        <td>Câble réseaux</td>
-                        <td>
-                            <span class="badge bg-warning text-dark">Prêté</span>
-                        </td>
-                        <td>
-                            <a href="detail.php" class="btn btn-outline-primary btn-sm">
-                                Voir
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>VP-003</td>
-                        <td>Ordinateur portable</td>
-                        <td>
-                            <span class="badge bg-danger">En panne</span>
-                        </td>
-                        <td>
-                            <a href="detail.php" class="btn btn-outline-primary btn-sm">
-                                Voir
-                            </a>
-                        </td>
-                    </tr>
+                    <?php if (empty($equipements)): ?>
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">Aucun équipement</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($equipements as $eq): ?>
+                            <tr>
+                                <td><?= e($eq['reference']) ?></td>
+                                <td><?= e($eq['designation']) ?></td>
+                                <td>
+                                    <span class="badge <?= e($eq['etat']) === 'Disponible' ? 'bg-success' : (e($eq['etat']) === 'Prêté' ? 'bg-warning text-dark' : 'bg-danger') ?>">
+                                        <?= e($eq['etat']) ?>
+                                    </span>
+                                </td>
+                                <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

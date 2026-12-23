@@ -32,8 +32,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:02 | 1 | Schéma sql et mise en place de connexion avec sqlite | | |
-| | 2 | | | |
-| | 3 | | | |
+| 15:35 | 2 | Dynamiser la page liste | | |
+| 15:50 | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -49,7 +49,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : - Le <?= ... ?> est juste un raccourci de <?php echo ...; ?>
+            - (int) force la valeur en entier (cast). SQLite/PDO renvoie id en chaine, et le cast garantit un nombre dans l'URL detail.php?id=3 .
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
