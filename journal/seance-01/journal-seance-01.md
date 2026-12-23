@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 11:12 | 2 | Remplissage des trous dans la page 'formulaire.html' | | |
 | 11:18 | 3 | Responsive et habillage avec bootstrap des pages | Le repli sur mobile | Lire et apprendre des codes d'examples dans la documentation |
 | 11:40 | 4 | Captures d'écrans | | |
-| 12:05 | 5 | | | |
+| 12:05 | 5 | Construction de la page detail.html à partir de la maquette. | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
