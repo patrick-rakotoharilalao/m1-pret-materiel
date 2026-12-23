@@ -94,8 +94,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B, Charte ITU
+- **Démarche suivie** : Redéfinition des variables CSS de Bootstrap dans style.css pour l'application de notre bleu (#222E76) et de notre vert (#76B729).
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
 - **Limites constatées** :
 
@@ -114,55 +114,61 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> `header` : l'en-tête de la page, qui contient ici la barre de navigation.
+> `nav` : le menu principal, avec les liens vers « Accueil », « Équipements » et « Nouveau prêt ».
+> `main` : Le contenu principal propre à chaque page, comme le formulaire de prêt ou dans le detail
+> `footer` : le pied de page, avec la mention « © 2026 ITUniversity ».
+
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> Associer label et champ avec for et id permet aux lecteurs d'écran d'annoncer le bon libellé et à l'utilisateur d'activer le champ en cliquant sur ce libellé.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> À 500 px : col-md-6 ne s'applique pas encore (seuil de 768 px), donc chaque champ de occupe toute la largeur et les deux sont empilés.
+> À 900 px : col-md-6 s'applique, donc chaque champ occupe la moitié de la ligne (6 colonnes sur 12) et les deux dates sont côte à côte.
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> Le container-fluid occupe toujours 100% de la largeur de l'écran, quelle que soit sa taille. Alors que container utilise la largeur maximale fixe qui change selon le point de rupture.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> C'est le style.css qui est priorisé car il chargé après bootstrap, sauf si la règle de bootstrap est plus précise ou contien "!important"
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Intérêt : développer plus vite des pages cohérentes et adaptées à tous les écrans.
+> Coût : Coût : un fichier plus lourd à charger (souvent avec des styles inutilisés).
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Les balises dans head comme meta charset et meta viewport
+- **Une notion encore floue** : les collapse de bootstrap
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☐ | ☒ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [X] Pages validées sans erreur
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-01/` du dépôt public
+- [X] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [X] Sources placées dans `seance-01/`, commits poussés
+- [X] Tag `seance-01` créé et poussé
