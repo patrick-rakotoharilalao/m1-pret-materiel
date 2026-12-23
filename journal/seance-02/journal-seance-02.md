@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16:25 | 4 | Dynamiser la page détail de l'équipement | | |
 | 16:50 | 5 | Refactorisation des codes de header et footer | | |
 | 17:20 | 6 | reproduction des failles | | |
-| | 7 | | | |
+| 17:45 | 7 | Etendre la recherche de la liste | | |
 
 ### Questions posées par le TP
 
@@ -148,10 +148,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : formulaire GET dans `liste.php` (désignation et état), filtres combinés avec `AND`, requête préparée.
+- **Résultat** (captures dans `journal/seance-02/captures/`) : la recherche fonctionne avec un filtre ou les deux ; `' OR '1'='1` ne renvoie rien.
+- **Limites constatées** : recherche sensible aux accents (`camera` ne trouve pas « Caméra ») et pas de pagination.
 
 ---
 
@@ -159,51 +159,49 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET envoie les données dans l'URL pour lire (la recherche dans `liste.php`), alors que POST les envoie dans le corps de la requête pour modifier (l'enregistrement d'un prêt dans `formulaire.php`).
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Avec une requête préparée, la valeur saisie est envoyée séparément du SQL et reste un simple texte, alors qu'avec une concaténation elle peut modifier la requête (injection SQL).
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> `htmlspecialchars` transforme les caractères spéciaux HTML (`<`, `>`, `&`, `"`, `'`) en entités pour qu'ils s'affichent comme du texte, ce qui évite la faille XSS.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Après la redirection, la dernière requête est un GET : actualiser la page (F5) ne renvoie donc pas le formulaire et n'enregistre pas le prêt une seconde fois.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Si le fichier est introuvable, `include` affiche un avertissement et continue l'exécution, alors que `require` provoque une erreur fatale et l'arrête.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> - Le SQL, la logique PHP et le HTML sont mélangés dans le même fichier, ce qui le rend difficile à lire et à modifier.
+  - Le code d'accès aux données est lié à une page : on ne peut pas le réutiliser ailleurs sans le copier, ni le tester séparément.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : la différence entre requête préparée (injection SQL) et `htmlspecialchars` (XSS).
+- **Une notion encore floue** : l'échappement des caractères `%` et `_` avec `LIKE`.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `liste.php`, ligne 14 (`strtr`).
+- **Part du travail assistée par l'IA** (estimation en %) : 50 %
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
