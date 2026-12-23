@@ -34,9 +34,9 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 10:41 | 1 | Remplissage des trous dans la page 'liste.html' | | |
 | 11:12 | 2 | Remplissage des trous dans la page 'formulaire.html' | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| 11:18 | 3 | Responsive et habillage avec bootstrap des pages | Le repli sur mobile | Lire et apprendre des codes d'examples dans la documentation |
+| 11:40 | 4 | Captures d'écrans | | |
+| 12:05 | 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -52,7 +52,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie à 767px. Et la classe qui commande ce seuil est navbar-expand-md.
 
 ---
 
@@ -72,7 +72,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 
 - **Essai seul avant le prompt** :
 - **Prompt envoyé** :
 - **Réponse retenue** :
