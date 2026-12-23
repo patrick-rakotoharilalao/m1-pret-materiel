@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002714 |
 | **Nom et prénom** | RAKOTOHARILALAO Sandamitia Nullah Alain Patrick|
 | **Date** | 22/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h30min |
 | **Dépôt public** | https://github.com/patrick-rakotoharilalao/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
