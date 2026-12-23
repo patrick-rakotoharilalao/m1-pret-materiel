@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 11:18 | 3 | Responsive et habillage avec bootstrap des pages | Le repli sur mobile | Lire et apprendre des codes d'examples dans la documentation |
 | 11:40 | 4 | Captures d'écrans | | |
 | 12:05 | 5 | Construction de la page detail.html à partir de la maquette. | | |
-| | 6 | | | |
+| 12:40 | 6 | Redéfinir la couleur primaire de Bootstrap dans style.css (bleu 222E76, vert 76B729) via les variables CSS | | |
 
 ### Questions posées par le TP
 
