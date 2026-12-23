@@ -35,8 +35,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 15:35 | 2 | Dynamiser la page liste | | |
 | 15:50 | 3 | Dynamiser le formulaire de prêt | | |
 | 16:25 | 4 | Dynamiser la page détail de l'équipement | | |
-| | 5 | | | |
-| | 6 | | | |
+| 16:50 | 5 | Refactorisation des codes de header et footer | | |
+| 17:20 | 6 | reproduction des failles | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -62,7 +62,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, elle protège contre l'injection SQL avec des conditions, mais elle ne protège pas contre le XSS, les données invalides, le CSRF, les accès non autorisés. Non, ils n'agissent ni au même moment ni contre la même attaque.
 
 ---
 
@@ -70,12 +70,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Envoi refusé ; les erreurs sur le nom, l'e-mail, l'équipement et les dates sont listées. Aucun prêt enregistré | Oui |
+| E-mail invalide | Message « L'adresse email est invalide. » Aucun prêt enregistré | Oui |
+| Retour antérieur à la sortie | Message « La date de fin doit être postérieure ou égale à la date de début. » Aucun prêt enregistré | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Prêt enregistré, équipement passé à « Prêté », redirection vers 'detail.php?id=1' | Oui |
+| Actualisation (F5) après enregistrement | La page de détail se recharge, sans second prêt | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Message « Veuillez choisir un équipement disponible. » Aucun prêt enregistré | Oui |
 
 ---
 
@@ -84,18 +84,27 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ### Expérience A : injection SQL
 
 - **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+  `$sql = "SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : `Caméra` → un seul équipement, CA-007 Caméra.
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+  - Requête : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
+  - Résultat : les 4 équipements s'affichent.
+  - Explication : l'apostrophe ferme la chaîne SQL et la suite est interprétée comme du code. La condition `designation LIKE '%'` est vraie pour toutes les désignations, donc le filtre ne sert plus à rien.
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+  ```php
+  $stmt = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE :q ESCAPE '!' ORDER BY reference");
+  $stmt->execute(['q' => '%' . strtr($q, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%']);
+  ```
+- **Résultat après correction** : « Aucun équipement ». La valeur est traitée comme un simple texte.
+
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : dans `detail.php`, `<?= $pret['emprunteur'] ?> ·`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>` (saisie comme nom de l'emprunteur)
+- **Comportement observé dans la page** : à l'ouverture de la page de l'équipement, une boîte d'alerte « XSS » apparaît et le nom est invisible dans l'historique.
+- **Explication** : le nom est affiché sans échappement, donc le navigateur l'interprète comme du JavaScript et non comme du texte. Le script est enregistré dans la base et s'exécute chez chaque visiteur (XSS stockée). La requête préparée n'empêche pas cela.
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?> ·`. Le texte `<script>alert('XSS')</script>` s'affiche tel quel et aucun script ne s'exécute.
 
 ---
 
