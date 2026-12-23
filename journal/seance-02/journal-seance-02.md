@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 15:02 | 1 | Schéma sql et mise en place de connexion avec sqlite | | |
 | 15:35 | 2 | Dynamiser la page liste | | |
-| 15:50 | 3 | | | |
+| 15:50 | 3 | Dynamiser le formulaire de prêt | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -54,7 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Avec la redirection, F5 recharge liste.php en GET sans doublon; sans elle, F5 rejouerait le POST, qui serait bloqué par la validation.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
