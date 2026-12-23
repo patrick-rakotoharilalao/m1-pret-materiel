@@ -1,3 +1,34 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+
+$id = (int) filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+$stmt = $pdo->prepare("SELECT id, reference, designation, etat FROM equipements WHERE id = :id");
+$stmt->execute(['id' => $id]);
+$equipement = $stmt->fetch();
+
+$prets = [];
+if ($equipement) {
+    $stmtPrets = $pdo->prepare(
+        'SELECT emprunteur, date_sortie, date_retour_prevue, date_retour_effective
+        FROM prets
+        WHERE equipement_id = :id
+        ORDER BY date_sortie DESC'
+    );
+    $stmtPrets->execute(['id' => $id]);
+    $prets = $stmtPrets->fetchAll();
+} else {
+    http_response_code(404);
+}
+
+$classesEtat = [
+    'Disponible' => 'text-bg-success',
+    'Prêté' => 'text-bg-warning',
+    'En panne' => 'text-bg-danger',
+];
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -25,17 +56,17 @@
                 <div class="collapse navbar-collapse" id="navbarMenu">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="index.php">
+                            <a class="nav-link" href="index.php">
                                 Accueil
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="liste.php">
+                            <a class="nav-link active" href="liste.php">
                                 Équipements
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="formulaire.php">
+                            <a class="nav-link" href="formulaire.php">
                                 Nouveau prêt
                             </a>
                         </li>
@@ -49,22 +80,41 @@
     <main class="container my-5">
         <a href="liste.php">← Retour à la liste</a>
 
-        <div class="card my-3">
-            <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <h1 class="h5 mb-0">VP-001 · Vidéoprojecteur</h1>
-                    <span class="badge text-bg-success">Disponible</span>
+        <?php if (!$equipement): ?>
+            <div class="alert alert-danger my-3">Équipement introuvable.</div>
+        <?php else: ?>
+            <div class="card my-3">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <h1 class="h5 mb-0"><?= e($equipement['reference'] . ' · ' . $equipement['designation']) ?></h1>
+                        <span class="badge <?= $classesEtat[$equipement['etat']] ?? 'text-bg-secondary' ?>"><?= e($equipement['etat']) ?></span>
+                    </div>
+                    <?php if ($equipement['etat'] === 'Disponible'): ?>
+                        <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary mt-3">Emprunter</a>
+                    <?php endif; ?>
                 </div>
-                <p class="my-2">Salle B12 · acheté en 2023</p>
-                <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
             </div>
-        </div>
 
-        <h2 class="h5">Historique des prêts</h2>
-        <ul>
-            <li>Rakoto · 12/11 → 14/11</li>
-            <li>Rasoa · 03/11 → 05/11</li>
-        </ul>
+            <h2 class="h5">Historique des prêts</h2>
+            <?php if (!$prets): ?>
+                <p>Aucun prêt enregistré pour cet équipement.</p>
+            <?php else: ?>
+                <ul>
+                    <?php foreach ($prets as $pret): ?>
+                        <li>
+                            <?= e($pret['emprunteur']) ?> ·
+                            <?= e(date('d/m', strtotime($pret['date_sortie']))) ?> →
+                            <?= e(date('d/m', strtotime($pret['date_retour_prevue']))) ?>
+                            <?php if ($pret['date_retour_effective'] === null): ?>
+                                <span class="badge text-bg-warning">En cours</span>
+                            <?php else: ?>
+                                (retourné le <?= e(date('d/m', strtotime($pret['date_retour_effective']))) ?>)
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        <?php endif; ?>
     </main>
 
     <footer class="border-top py-3 text-center text-body-secondary small">
