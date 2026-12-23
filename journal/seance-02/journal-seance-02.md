@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 15:02 | 1 | Schéma sql et mise en place de connexion avec sqlite | | |
 | 15:35 | 2 | Dynamiser la page liste | | |
 | 15:50 | 3 | Dynamiser le formulaire de prêt | | |
-| | 4 | | | |
+| 16:25 | 4 | Dynamiser la page détail de l'équipement | | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -58,7 +58,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : Avant la factorisatiion, il y avait environ 44 lignes. La différence entre include et require est que 'include' affiche un avertissement et continue alors que 'require' provoque une erreur fatale et s'arrête. Ce qui est fragile dans ce cas c'est que le lien entre les fichiers est invisible (faute de frappe, ordre, collision).
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -115,7 +115,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 
 - **Essai seul avant le prompt** :
 - **Prompt envoyé** :
 - **Réponse retenue** :
