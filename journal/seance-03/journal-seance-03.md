@@ -72,15 +72,15 @@ public/ est la racine du serveur pour qu'un seul fichier soit exposé, public/in
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 — page d'accueil | oui |
+| `GET /equipements/` | 200 — liste des équipements (slash final normalisé par rtrim) | oui |
+| `GET /equipements/3?q=x` | 200 — fiche de l'équipement 3 (query ignorée par le routage) | oui |
+| `GET /equipements/999` | 404 — « Équipement introuvable. » | oui |
+| `GET /equipements/abc` | 404 — ne correspond pas au motif (\d+) | oui |
+| `POST /equipements` | 405 — « Méthode non autorisée pour cette adresse. » | oui |
+| `GET /prets/3/retour` | 405 — route existante mais en POST uniquement | oui|
+| `POST /prets/3/retour` (prêt déjà rendu) | 302 — redirection vers /equipements/2, aucun changement en base | oui |
+| `GET /index.php` | 404 — aucune route ne correspond | oui |
 
 ---
 
