@@ -57,7 +57,9 @@ public/ est la racine du serveur pour qu'un seul fichier soit exposé, public/in
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : - ... déplie le tableau en arguments séparés : $action(...$args) appelle l'action avec chaque élément comme paramètre.
+- Distinguer 404 et 405 permet de savoir si l'adresse n'existe pas (404) ou si elle existe mais n'accepte pas cette méthode (405).
+- Convertir en entiers garantit que les paramètres d'URL arrivent bien typés en int dans les actions, sans risque d'injection ou de comparaison incorrecte.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
