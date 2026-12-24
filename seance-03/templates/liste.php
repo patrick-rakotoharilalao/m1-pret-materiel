@@ -1,41 +1,7 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-$q = isset($_GET['q']) && is_scalar($_GET['q']) ? trim((string) $_GET['q']) : '';
-
-$etats = ['Disponible', 'Prêté', 'En panne'];
-$etat = isset($_GET['etat']) && in_array($_GET['etat'], $etats, true) ? $_GET['etat'] : '';
-
-$conditions = [];
-$parametres = [];
-if ($q !== '') {
-    $conditions[] = "designation LIKE :q ESCAPE '!'";
-    $parametres['q'] = '%' . strtr($q, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
-}
-if ($etat !== '') {
-    $conditions[] = 'etat = :etat';
-    $parametres['etat'] = $etat;
-}
-
-$sql = 'SELECT * FROM equipements';
-if ($conditions) {
-    $sql .= ' WHERE ' . implode(' AND ', $conditions);
-}
-$sql .= ' ORDER BY reference';
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute($parametres);
-$equipements = $stmt->fetchAll();
-
-$titre = 'Équipements | Prêt de matériel';
-require __DIR__ . '/inc/header.php';
-?>
-
 <main class="container my-5">
 
     <h2 class="mb-4">Équipements</h2>
-    <form method="get" action="liste.php" class="d-flex flex-wrap flex-md-nowrap gap-2 mb-3">
+    <form method="get" action="<?= e(url('/equipements')) ?>" class="d-flex flex-wrap flex-md-nowrap gap-2 mb-3">
         <input type="search" class="form-control" name="q" value="<?= e($q) ?>" placeholder="Rechercher une désignation" aria-label="Rechercher une désignation">
         <select class="form-select w-auto" name="etat" aria-label="Filtrer par état">
             <option value="">Tous les états</option>
@@ -44,7 +10,7 @@ require __DIR__ . '/inc/header.php';
             <?php endforeach; ?>
         </select>
         <button type="submit" class="btn btn-primary">Rechercher</button>
-        <a href="liste.php" class="btn btn-outline-secondary">Réinitialiser</a>
+        <a href="<?= e(url('/equipements')) ?>" class="btn btn-outline-secondary">Réinitialiser</a>
     </form>
 
     <div class="table-responsive">
@@ -68,11 +34,11 @@ require __DIR__ . '/inc/header.php';
                             <td><?= e($eq['reference']) ?></td>
                             <td><?= e($eq['designation']) ?></td>
                             <td>
-                                <span class="badge <?= e($eq['etat']) === 'Disponible' ? 'bg-success' : (e($eq['etat']) === 'Prêté' ? 'bg-warning text-dark' : 'bg-danger') ?>">
+                                <span class="badge <?= e(classe_etat($eq['etat'])) ?>">
                                     <?= e($eq['etat']) ?>
                                 </span>
                             </td>
-                            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                            <td><a class="btn btn-sm btn-outline-primary" href="<?= e(url('/equipements/' . (int) $eq['id'])) ?>">Voir</a></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>
@@ -80,5 +46,3 @@ require __DIR__ . '/inc/header.php';
         </table>
     </div>
 </main>
-
-<?php require __DIR__ . '/inc/footer.php'; ?>

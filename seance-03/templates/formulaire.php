@@ -1,97 +1,3 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-$equipements = $pdo->query("SELECT id, reference, designation FROM equipements WHERE etat = 'Disponible' ORDER BY designation")->fetchAll();
-
-$erreurs = [];
-$equipementInitial = isset($_GET['equipement']) && is_scalar($_GET['equipement']) ? (string) $_GET['equipement'] : '';
-$donnees = [
-    'nom' => '',
-    'email' => '',
-    'equipement_id' => $equipementInitial,
-    'date_debut' => '',
-    'date_fin' => '',
-    'motif' => '',
-];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    foreach ($donnees as $cle => $valeur) {
-        $donnees[$cle] = trim($_POST[$cle] ?? '');
-    }
-
-    if ($donnees['nom'] === '') {
-        $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
-    }
-    if (!filter_var($donnees['email'], FILTER_VALIDATE_EMAIL)) {
-        $erreurs[] = "L'adresse email est invalide.";
-    }
-
-    $equipementId = (int) $donnees['equipement_id'];
-    $stmtEquipement = $pdo->prepare("SELECT etat FROM equipements WHERE id = :id");
-    $stmtEquipement->execute(['id' => $equipementId]);
-    $etatEquipement = $stmtEquipement->fetchColumn();
-    if ($etatEquipement !== 'Disponible') {
-        $erreurs[] = "Veuillez choisir un équipement disponible.";
-    }
-
-    $datesValides = true;
-    foreach (['date_debut', 'date_fin'] as $champDate) {
-        $date = DateTime::createFromFormat('Y-m-d', $donnees[$champDate]);
-        if (!$date || $date->format('Y-m-d') !== $donnees[$champDate]) {
-            $datesValides = false;
-        }
-    }
-
-    if ($donnees['date_debut'] === '' || $donnees['date_fin'] === '') {
-        $erreurs[] = 'Les dates de début et de fin sont obligatoires.';
-    } elseif (!$datesValides) {
-        $erreurs[] = 'Le format des dates est invalide.';
-    } elseif ($donnees['date_fin'] < $donnees['date_debut']) {
-        $erreurs[] = 'La date de fin doit être postérieure ou égale à la date de début.';
-    }
-
-    if (!$erreurs) {
-        try {
-            $pdo->beginTransaction();
-
-            $stmt = $pdo->prepare(
-                'INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
-                VALUES (:equipement_id, :emprunteur, :email, :date_sortie, :date_retour_prevue, :remarques)'
-            );
-            $stmt->execute([
-                'equipement_id' => $equipementId,
-                'emprunteur' => $donnees['nom'],
-                'email' => $donnees['email'],
-                'date_sortie' => $donnees['date_debut'],
-                'date_retour_prevue' => $donnees['date_fin'],
-                'remarques' => $donnees['motif'] !== '' ? $donnees['motif'] : null,
-            ]);
-
-            $stmtEtat = $pdo->prepare(
-                "UPDATE equipements SET etat = 'Prêté' WHERE id = :id AND etat = 'Disponible'"
-            );
-            $stmtEtat->execute(['id' => $equipementId]);
-            if ($stmtEtat->rowCount() !== 1) {
-                throw new RuntimeException("L'équipement n'est plus disponible.");
-            }
-
-            $pdo->commit();
-            header('Location: detail.php?id=' . $equipementId);
-            exit;
-        } catch (Throwable $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            $erreurs[] = "L'enregistrement du prêt a échoué : l'équipement n'est plus disponible.";
-        }
-    }
-}
-
-$titre = 'Nouveau prêt | Prêt de matériel';
-require __DIR__ . '/inc/header.php';
-?>
-
 <main class="container my-5">
     <h2 class="mb-4">Nouveau prêt</h2>
 
@@ -105,7 +11,7 @@ require __DIR__ . '/inc/header.php';
         </div>
     <?php endif; ?>
 
-    <form method="post" action="formulaire.php">
+    <form method="post" action="<?= e(url('/prets/nouveau')) ?>">
         <div class="mb-3">
             <label for="nom" class="form-label">Nom de l'emprunteur</label>
             <input type="text" class="form-control w-100" id="nom" name="nom" value="<?= e($donnees['nom']) ?>" required>
@@ -145,5 +51,3 @@ require __DIR__ . '/inc/header.php';
         <button type="submit" class="btn btn-primary w-100">Enregistrer le prêt</button>
     </form>
 </main>
-
-<?php require __DIR__ . '/inc/footer.php'; ?>

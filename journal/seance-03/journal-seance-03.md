@@ -37,8 +37,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 09:53 | 1 | Définition d'une seule point d'entrée public | | |
-| | 2 | | | |
-| | 3 | | | |
+| 10:30 | 2 | Configuration de router | | |
+| 10:50 | 3 | Migration de l'application | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -53,13 +53,14 @@ public/ est la racine du serveur pour qu'un seul fichier soit exposé, public/in
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
-
-**Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
-
 > Réponse : - ... déplie le tableau en arguments séparés : $action(...$args) appelle l'action avec chaque élément comme paramètre.
 - Distinguer 404 et 405 permet de savoir si l'adresse n'existe pas (404) ou si elle existe mais n'accepte pas cette méthode (405).
 - Convertir en entiers garantit que les paramètres d'URL arrivent bien typés en int dans les actions, sans risque d'injection ou de comparaison incorrecte.
+
+**Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
+
+> Réponse : Un seul fichier PHP est accessible directement : public/index.php (toutes les autres URL passent par lui via le routeur).
+  Chaque ancienne page (liste.php, detail.php, formulaire.php, retour.php, index.php) mélangeait le SQL, la logique PHP et le HTML. Ces éléments sont maintenant écrits une seule fois : en-tête/navigation/pied de page dans templates/layout.php, fonctions communes dans src/helpers.php, SQL dans src/actions.php, routage dans src/router.php, et HTML seul dans les gabarits templates/*.php.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
