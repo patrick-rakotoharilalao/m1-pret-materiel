@@ -51,6 +51,13 @@
         </nav>
     </header>
 
+    <?php $message = lire_message(); ?>
+    <?php if ($message !== null): ?>
+        <div class="container mt-4">
+            <div class="alert alert-success mb-0" role="alert"><?= e($message) ?></div>
+        </div>
+    <?php endif; ?>
+
     <?= $contenu ?? '' ?>
 
     <footer class="border-top py-3 text-center text-body-secondary small">

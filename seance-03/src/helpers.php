@@ -48,6 +48,18 @@ function rediriger(string $chemin): never
     exit;
 }
 
+function definir_message(string $message): void
+{
+    $_SESSION['message'] = $message;
+}
+
+function lire_message(): ?string
+{
+    $message = $_SESSION['message'] ?? null;
+    unset($_SESSION['message']);
+    return $message;
+}
+
 function erreur(int $code, string $message): never
 {
     http_response_code($code);

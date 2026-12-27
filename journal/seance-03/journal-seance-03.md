@@ -99,13 +99,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 5, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 15min: j'ai déplacé la basee dans public/ et adapté DB_FILE, mais je ne savais pas interpréter le résultat. J'ai lu l'énoncé sans tester.
+- **Prompt envoyé** : Quelles sont les énoncés pour un fichier de base de données qui se trouve dans un dossier publique.
+- **Réponse retenue (résumé)** : J'ai raccourci et reformulé l'explication avec mes mots.
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : J'ai relu config.php et vérifié que DB_FILE pointe de nouveau vers data/
+- **Apprentissage (une phrase, avec vos mots)** : Un fichier placé dans public/ peut être téléchargé par n'importe qui.
 
 ### Échange n° 2
 
@@ -133,10 +133,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B (Message de confirmation)
+- **Démarche suivie** : `session_start()` dans `index.php`, message enregistré dans `$_SESSION` avant la redirection, puis affiché et supprimé dans `layout.php`.
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : un seul message à la fois, et il peut s'afficher sur un autre onglet ouvert avant la page attendue.
 
 ---
 
@@ -144,51 +144,52 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> C'est un seul fichier, `public/index.php`, qui reçoit les requêtes et appelle la bonne action avec le routeur. En séance 2, chaque page était un fichier et répétait le même code au début (`require`, connexion).
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour que le navigateur ne puisse pas accéder aux autres fichiers.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Il contient l'adresse demandée après le nom du serveur.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : la page n'existe pas. 405 : l'adresse existe mais la méthode n'est pas la bonne.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` met l'affichage en mémoire au lieu de l'envoyer, et `ob_get_clean()` le récupère dans une variable.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> - Le SQL est écrit dans les actions, donc on ne peut pas bien le réutiliser.
+> - Toutes les fonctions sont globales : quand le projet grandit, c'est difficile à organiser et les noms peuvent se répéter.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le point d'entrée unique et le rôle du dossier `public/`.
+- **Une notion encore floue** : la mise en mémoire de l'affichage avec `ob_start()`.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `src/router.php`, ligne 18 (`$action(...array_map('intval', $trouve));`).
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1. N'importe qui peut enregistrer un prêt ou un retour : il n'y a pas de connexion.
+  2. Les formulaires n'ont pas de protection CSRF.
+  3. Le SQL est dans les actions, et certaines requêtes sont répétées.
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☒ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☒ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 

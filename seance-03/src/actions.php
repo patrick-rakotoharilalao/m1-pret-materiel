@@ -180,6 +180,7 @@ function action_enregistrer(): void
             }
 
             $pdo->commit();
+            definir_message('Prêt enregistré');
             rediriger('/equipements/' . $equipementId);
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
@@ -230,6 +231,7 @@ function action_retour(int $id): void
             }
 
             $pdo->commit();
+            definir_message('Retour enregistré');
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
