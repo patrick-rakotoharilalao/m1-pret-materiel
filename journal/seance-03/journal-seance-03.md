@@ -64,7 +64,7 @@ public/ est la racine du serveur pour qu'un seul fichier soit exposé, public/in
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Pour les fichiers qui contiennent des configurations ou pourraient exposer des données sensibles ou confidentielles, il ne faut pas les mettre dans un des dossiers accéssibles aux utilisateur finaux. Mais les sécuriser côté serveur. 
 
 ---
 
@@ -86,10 +86,10 @@ public/ est la racine du serveur pour qu'un seul fichier soit exposé, public/in
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret.sqlite` → 200, le fichier de la base est téléchargé.
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404, 404 et 404. Pourquoi : parce que le serveur est lancé avec public/ comme racine. Il cherche chaque URL à l'intérieur de ce dossier.
+- **Explication du risque** : un fichier placé dans `public/` est accessible à tous , n'importe qui pourrait télécharger la base et lire les noms, les e-mails et les prêts.
+- **Règle d'architecture retenue** : le dossier ne contient que les fichiers destinés au navigateur. Pas de configuration ni de données .
 
 ---
 
