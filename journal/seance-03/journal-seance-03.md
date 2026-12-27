@@ -195,10 +195,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [X] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [X] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-03/` du dépôt public
+- [X] Captures dans `journal/seance-03/captures/`
+- [X] Sources placées dans `seance-03/`, commits poussés
+- [X] Tag `seance-03` créé et poussé
