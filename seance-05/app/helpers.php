@@ -23,29 +23,17 @@ function url(string $chemin = ''): string
 
 function chemin_courant(): string
 {
-    $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
+    $chemin = parse_url(Flight::request()->url, PHP_URL_PATH) ?? '/';
     $chemin = rtrim($chemin, '/');
     return $chemin === '' ? '/' : $chemin;
 }
 
-function vue(string $gabarit, array $donnees = [], string $titre = ''): string
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
 {
     $titre = $titre !== '' ? $titre : 'Équipements | ' . NOM_APPLICATION;
 
-    extract($donnees);
-    ob_start();
-    require RACINE . '/app/Views/' . $gabarit . '.php';
-    $contenu = ob_get_clean();
-
-    ob_start();
-    require RACINE . '/app/Views/layout.php';
-    return ob_get_clean();
-}
-
-function rediriger(string $chemin): never
-{
-    header('Location: ' . url($chemin));
-    exit;
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre]);
 }
 
 function definir_message(string $message): void
@@ -63,7 +51,7 @@ function lire_message(): ?string
 function erreur(int $code, string $message): never
 {
     http_response_code($code);
-    echo vue(
+    afficher(
         'erreur',
         ['code' => $code, 'message' => $message],
         'Erreur ' . $code . ' | ' . NOM_APPLICATION

@@ -9,4 +9,8 @@ Flight::set('flight.views.path', RACINE . '/app/Views');
 
 require RACINE . '/config/routes.php';
 
+Flight::map('notFound', function () {
+    erreur(404, 'Page introuvable.');
+});
+
 Flight::start();

@@ -6,6 +6,6 @@ class AccueilController
 {
     public function index(): void
     {
-        echo vue('accueil', [], 'Accueil | ' . NOM_APPLICATION);
+        afficher('accueil', [], 'Accueil | ' . NOM_APPLICATION);
     }
 }

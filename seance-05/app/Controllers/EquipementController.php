@@ -17,7 +17,7 @@ class EquipementController
 
         $equipements = Equipement::tous($q, $etat);
 
-        echo vue('liste', [
+        afficher('liste', [
             'q' => $q,
             'etat' => $etat,
             'etats' => $etats,
@@ -35,7 +35,7 @@ class EquipementController
 
         $prets = Pret::deEquipement($id);
 
-        echo vue('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'prets' => $prets,
         ], $equipement['reference'] . ' · ' . $equipement['designation'] . ' | ' . NOM_APPLICATION);

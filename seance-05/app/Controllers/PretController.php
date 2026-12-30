@@ -11,7 +11,7 @@ class PretController
 {
     public function retards(): void
     {
-        echo vue('retards', [
+        afficher('retards', [
             'prets' => Pret::enRetard(),
         ], 'Prêts en retard | ' . NOM_APPLICATION);
     }
@@ -49,7 +49,8 @@ class PretController
             try {
                 Pret::enregistrer($donnees);
                 definir_message('Prêt enregistré');
-                rediriger('/equipements/' . $equipementId);
+                Flight::redirect('/equipements/' . $equipementId);
+                return;
             } catch (Throwable $e) {
                 $erreurs[] = "L'enregistrement du prêt a échoué : l'équipement n'est plus disponible.";
             }
@@ -73,12 +74,12 @@ class PretController
         }
 
         definir_message('Retour enregistré');
-        rediriger('/equipements/' . $equipementId);
+        Flight::redirect('/equipements/' . $equipementId);
     }
 
     private function afficherFormulaire(array $donnees, array $erreurs, array $equipements): void
     {
-        echo vue('formulaire', [
+        afficher('formulaire', [
             'donnees' => $donnees,
             'erreurs' => $erreurs,
             'equipements' => $equipements,
