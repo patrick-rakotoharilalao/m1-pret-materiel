@@ -40,4 +40,20 @@ class EquipementController
             'prets' => $prets,
         ], $equipement['reference'] . ' · ' . $equipement['designation'] . ' | ' . NOM_APPLICATION);
     }
+
+    public function apiListe(): void
+    {
+        Flight::json(Equipement::tous());
+    }
+
+    public function apiDetail(string $id): void
+    {
+        $equipement = Equipement::trouver((int) $id);
+        if (!$equipement) {
+            Flight::json(['erreur' => 'Équipement introuvable.'], 404);
+            return;
+        }
+
+        Flight::json($equipement);
+    }
 }

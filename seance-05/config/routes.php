@@ -21,3 +21,5 @@ Flight::route('GET /prets/retards', [PretController::class, 'retards']);
 Flight::route('GET /prets/nouveau', [PretController::class, 'formulaire']);
 Flight::route('POST /prets/nouveau', [PretController::class, 'enregistrer']);
 Flight::route('POST /prets/@id:[0-9]+/retour', [PretController::class, 'retour']);
+Flight::route('GET /api/equipements', [EquipementController::class, 'apiListe']);
+Flight::route('GET /api/equipements/@id:[0-9]+', [EquipementController::class, 'apiDetail']);

@@ -42,7 +42,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 16:10 | 3 | Migrations des contrôleurs et vues| | |
 | 16:51 | 4 | tableau de comparaison | | |
 | 17:13 | 5 | Lecture de code d'une bibliothèque| | |
-| | 6 | | | |
+| 17:39 | 6 | API JSON (Défi A)| | |
 
 ### Questions posées par le TP
 
