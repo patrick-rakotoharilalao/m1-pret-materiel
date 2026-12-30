@@ -38,7 +38,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:00 | 1 | Configuration de autoload de composer | | |
-| | 2 | | | |
+| 15:25 | 2 | Première route Flight | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -52,7 +52,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : - C'est Flight qui instancie lui-même le contrôleur, pas mon code. 
+            - Si la méthode de contrôleur déclare ce paramètre `int $id`, le paramètre de route récupéré par Flight est une chaine. Comme Dispatcher.php est en declar(strict_types=1), l'appel lève une TypeError.   
+            - Flight ne convertit pas automatiquement les segments d'URL en `int`, il faut déclarer string $id puis caster en int après.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 

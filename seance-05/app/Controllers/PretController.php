@@ -2,16 +2,16 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 use Throwable;
 
-class PretController extends Controller
+class PretController
 {
     public function retards(): void
     {
-        $this->vue('retards', [
+        echo vue('retards', [
             'prets' => Pret::enRetard(),
         ], 'Prêts en retard | ' . NOM_APPLICATION);
     }
@@ -22,7 +22,7 @@ class PretController extends Controller
         $donnees = [
             'nom' => '',
             'email' => '',
-            'equipement_id' => $this->requete->get('equipement'),
+            'equipement_id' => trim((string) (Flight::request()->query->equipement ?? '')),
             'date_debut' => '',
             'date_fin' => '',
             'motif' => '',
@@ -34,12 +34,12 @@ class PretController extends Controller
     public function enregistrer(): void
     {
         $donnees = [
-            'nom' => $this->requete->post('nom'),
-            'email' => $this->requete->post('email'),
-            'equipement_id' => $this->requete->post('equipement_id'),
-            'date_debut' => $this->requete->post('date_debut'),
-            'date_fin' => $this->requete->post('date_fin'),
-            'motif' => $this->requete->post('motif'),
+            'nom' => trim((string) (Flight::request()->data->nom ?? '')),
+            'email' => trim((string) (Flight::request()->data->email ?? '')),
+            'equipement_id' => trim((string) (Flight::request()->data->equipement_id ?? '')),
+            'date_debut' => trim((string) (Flight::request()->data->date_debut ?? '')),
+            'date_fin' => trim((string) (Flight::request()->data->date_fin ?? '')),
+            'motif' => trim((string) (Flight::request()->data->motif ?? '')),
         ];
 
         $erreurs = Pret::valider($donnees);
@@ -49,7 +49,7 @@ class PretController extends Controller
             try {
                 Pret::enregistrer($donnees);
                 definir_message('Prêt enregistré');
-                $this->rediriger('/equipements/' . $equipementId);
+                rediriger('/equipements/' . $equipementId);
             } catch (Throwable $e) {
                 $erreurs[] = "L'enregistrement du prêt a échoué : l'équipement n'est plus disponible.";
             }
@@ -59,25 +59,26 @@ class PretController extends Controller
         $this->afficherFormulaire($donnees, $erreurs, $equipements);
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
+        $id = (int) $id;
         try {
             $equipementId = Pret::rendre($id);
         } catch (Throwable $e) {
-            $this->erreur(500, 'Le retour du prêt a échoué.');
+            erreur(500, 'Le retour du prêt a échoué.');
         }
 
         if ($equipementId === null) {
-            $this->erreur(404, 'Prêt introuvable.');
+            erreur(404, 'Prêt introuvable.');
         }
 
         definir_message('Retour enregistré');
-        $this->rediriger('/equipements/' . $equipementId);
+        rediriger('/equipements/' . $equipementId);
     }
 
     private function afficherFormulaire(array $donnees, array $erreurs, array $equipements): void
     {
-        $this->vue('formulaire', [
+        echo vue('formulaire', [
             'donnees' => $donnees,
             'erreurs' => $erreurs,
             'equipements' => $equipements,
