@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002714 |
 | **Nom et prénom** | RAKOTOHARILALAO Sandamitia Nullah Alain Patrick |
 | **Date** | 29/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 03:00 |
 | **Dépôt public** | https://github.com/patrick-rakotoharilalao/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
 | **Dernier commit** | |
@@ -83,22 +83,22 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200 OK, page d'accueil affichée dans la mise en page | oui |
+| `GET /equipements/2` | 200 OK, détail de PC-014 et son historique de prêts | oui |
+| `GET /equipements/abc` | 404 Not Found, page d'erreur personnalisée « Page introuvable. » (notFound) | oui |
+| `GET /equipements/999` | 404 Not Found, page « Équipement introuvable. » | oui |
+| `POST /prets/nouveau` avec des données invalides | 200 OK, formulaire réaffiché avec les messages d'erreur | oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 See Other, Location: /equipements/1 | oui |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405 Method Not Allowed, avec en-tête Allow: POST| oui |
+| `php tests/modeles.php` | 24 / 24 vérifications réussies | oui |
 
 ---
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : vendor/flightphp/core/flight/net/Route.php:151-162, dans Route::matchUrl() ; le callback remplace @id:[0-9]+ par le groupe nommé (?P<id>[0-9]+) (ligne 156).
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405 Method Not Allowed (en-tête Allow: POST, message Method Not Allowed. Allowed Methods are: POST). Router.php:283-289 mémorise la route dont l'URL correspond mais pas la méthode, puis Engine.php:698-705 appelle methodNotFound() (ligne 702), implémenté dans Engine.php:912-920 (halt(405, ...)).
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 See Other, défini dans Engine.php:928 (_redirect(string $url, int $code = 303)), contre 302 Found avec le header('Location: ...') de la séance 4.
 
 ---
 
@@ -108,23 +108,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 · Niveau 2 (migrer les contrôleurs et les vues vers Flight)
+- **Essai seul avant le prompt (durée, résultat)** : ~10 min ; erreur car $this->requete->get('q') et $this->vue() dépendaient de App\Core\Controller et App\Core\Request.
+- **Prompt envoyé** : « Quel est l'équivalent de $this->requete->get('q') avec Flight, et comment transformer les contrôleurs en classes simples sans héritage ? »
+- **Réponse retenue (résumé)** : utiliser Flight::request()->query->q pour GET et Flight::request()->data->... pour POST, appeler les helpers afficher(), erreur() et Flight::redirect() sans héritage.
+- **Réponse rejetée ou modifiée, avec la raison** : conserver extends Controller a été rejeté (consigne « sans héritage ») ; Flight::app() a été remplacé par Flight::start() après avoir constaté des réponses 200 vides.
+- **Vérification effectuée (documentation, test, relecture du code)** : tests curl de toutes les routes (200, 404, 405, 303) et php tests/modeles.php → 24/24.
+- **Apprentissage (une phrase, avec vos mots)** : avec Flight, le contrôleur est une classe simple qui lit la requête et appelle des helpers, sans recréer routeur ni objet Request maison.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 5 · Niveau 2 (lire le code source de Flight)
+- **Essai seul avant le prompt (durée, résultat)** : ~8 min ; trouvé la regex dans Route.php mais pas l'endroit exact qui décide du 405.
+- **Prompt envoyé** : « Où Flight transforme @id:[0-9]+ en expression régulière, où décide-t-il du 405 pour GET /prets/3/retour, et quel est le code de redirection par défaut ? »
+- **Réponse retenue (résumé)** : Route.php:151-162 produit (?P<id>[0-9]+) ; le 405 vient de Router.php:283-289 puis Engine.php:698-705 et 912-920 ; redirection par défaut 303 (Engine.php:928).
+- **Réponse rejetée ou modifiée, avec la raison** : l'hypothèse d'un 404 pour mauvaise méthode a été écartée : curl -i renvoie bien 405 avec Allow: POST.
+- **Vérification effectuée (documentation, test, relecture du code)** : curl -i /prets/3/retour → 405, POST /prets/nouveau valide → 303, relecture directe des fichiers Route.php, Router.php, Engine.php.
+- **Apprentissage (une phrase, avec vos mots)** : lire le code source confirme et précise la doc : on voit exactement où et pourquoi le framework produit le comportement observé.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -142,10 +142,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A — API JSON.
+- **Démarche suivie** : ajout de apiListe() et apiDetail(string $id) dans EquipementController, utilisant Equipement::tous() / Equipement::trouver() et Flight::json() ; déclaration des routes GET /api/equipements et GET /api/equipements/@id:[0-9]+ dans config/routes.php ; pour un id inconnu, réponse Flight::json(['erreur' => 'Équipement introuvable.'], 404).
 - **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : pas de filtres (q, etat) ni de pagination sur l'API ; un id non numérique (/api/equipements/abc) ne correspond pas à la route et renvoie la page HTML 404 (notFound) plutôt que du JSON ; pas de gestion JSON des 405 ; les accents sont échappés en \uXXXX par json_encode par défaut.
 
 ---
 
@@ -153,60 +153,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Il installe et gère les dépendances (ici Flight) et fournit l'autoload PSR-4, ce qui évite d'écrire un autoloader maison ; le fichier composer.lock fige les versions.
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> Le lock garantit les mêmes versions exactes sur tous les postes ; vendor/ est recréé à l'identique par composer install et n'a pas à être versionné.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Flight::route('GET /chemin', [Classe::class, 'methode']) enregistre la route ; à la requête, Flight compile le motif en regex, trouve la route dont l'URL et la méthode correspondent, puis instancie la classe et appelle la méthode avec les parametres extraits.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Flight redirige en 303 par défaut (séance 4 : 302) et transmet les paramètres d'URL en chaînes, d'où le cast (int) $id dans les contrôleurs.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Les modèles et l'accès aux données (PDO/SQLite), et la validation avec les règles de gestion.
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> On l'utilise pour ne pas réécrire routeur, lecture HTTP, rendu de vues et redirections ; on peut s'en passer pour une toute petite application ou si l'on veut maîtriser chaque ligne et éviter les dépendances.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le rôle de Composer (dépendances + autoload PSR-4) et la façon dont Flight chaîne requête → route → contrôleur → réponse.
+- **Une notion encore floue** : le détail du cycle interne de Flight (priorités de routage, middlewares, notFound/methodNotFound et buffering de réponse).
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : vendor/flightphp/core/flight/core/Dispatcher.php:341 — $class = new $class($this->engine); (passage de l'Engine au constructeur du contrôleur).
+- **Part du travail assistée par l'IA** (estimation en %) : ~45%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
+  1. Docker Desktop déjà installé : docker --version → Docker version 29.8.0, build 88096ef.
+  2. WSL 2 actif : wsl --status → distribution par défaut docker-desktop, version 2.
+  3. Base prête pour la séance 6 ; le démarrage des conteneurs n'a pas encore été testé.
 - **Question à poser en début de séance 6** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☒ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | ☒ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☒ | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | ☒ | ☐ | ☐ |
+| Comparer code maison et framework | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
+- [x] Tag `seance-05` créé et poussé
