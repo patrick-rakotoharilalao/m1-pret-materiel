@@ -39,9 +39,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 15:00 | 1 | Configuration de autoload de composer | | |
 | 15:25 | 2 | Première route Flight | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| 16:10 | 3 | Migrations des contrôleurs et vues| | |
+| 16:51 | 4 | tableau de comparaison | | |
+| 17:13 | 5 | Lecture de code d'une bibliothèque| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -58,11 +58,24 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | `Request::methode()` et `Request::chemin()` lisaient `$_SERVER` ; appelés par `Router::repartir()` | `Flight::request()->method` / `url` ; les contrôleurs utilisent `Flight::request()->query` et `data` | ≈ 13 |
+| Correspondance des routes | Boucle `foreach` + `preg_match` sur les motifs regex de `config/routes.php` (`Router::repartir()`) | `Flight::route('GET /equipements/@id:[0-9]+', [...])` ; Flight compile les motifs et associe la route | ≈ 18 |
+| Paramètres d'URL | Capturés par `preg_match`, décalés avec `array_shift`, castés avec `array_map('intval', ...)` | Flight extrait les paramètres et les passe en chaînes ; le contrôleur reçoit `string $id` et fait `(int) $id` | ≈ 4 |
+| Lecture de GET et POST | `Request::get()`, `post()` et `nettoyer()` (`$_GET`/`$_POST`) | `Flight::request()->query->q` et `Flight::request()->data->nom` directement dans les contrôleurs | ≈ 20 |
+| Rendu des vues | Helper `vue()` : `ob_start()`/`require`/`extract` du gabarit puis de `layout.php` | Helper `afficher()` : `Flight::render($gabarit, $donnees, 'contenu')` puis `Flight::render('layout', ['titre' => $titre])` | ≈ 10 |
+| Réponses 404 et 405 | Test `$chemin_connu` dans `Router::repartir()` puis `erreur(405)` ou `erreur(404)` | Flight gère le 404 via `Flight::map('notFound', ...)` et le 405 via `methodNotFound()` ; `erreur()` reste pour les 404 métier | ≈ 5 |
+| Redirection | Helper `rediriger()` : `header('Location: ...'); exit;` (code 302) | `Flight::redirect(...)` dans les contrôleurs (code 303 par défaut, `return` après dans `enregistrer()`) | ≈ 8 |
+| Chargement des classes | `app/autoload.php` écrit à la main (`spl_autoload_register`) | Composer : `vendor/autoload.php` + PSR-4 `App\` → `app/` dans `composer.json` | 12 |
+| **Total** | | | **≈ 90 lignes** (113 lignes supprimées dans `Router`, `Request`, `Controller`, `autoload`, compensées par ~20 lignes réécrites) |
+
+> Réponse : - Conclusion: Flight prend en charge le routage (méthode, chemin, contraintes, paramètres), la lecture HTTP, le rendu des vues, les 404/405, les redirections et l'autoload via Composer. Reste à ma charge les modèles et l'accès SQLite, la validation et les règles de gestion, les HTML/CSS,, les messages flash en session et les helpers. 
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : - mon routeur castait les paramètres en int et redirigeait en 302, alors que Flight les passe en chaînes (cast dans le contrôleur) et redirige en 303 ; son 405 ajoute aussi un en-tête Allow et son propre message.
+            - il donne le mécanisme exact et les détails absents de la doc (regex de Route.php:151-162, décision du 405 dans Router.php:283-289 et Engine.php:698-705, code 303 de Engine.php:928), donc on comprend le comportement observé et où intervenir.
 
 ---
 
